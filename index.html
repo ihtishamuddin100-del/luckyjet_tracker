@@ -3,122 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lucky Jet AI Auto Intelligence Terminal</title>
+    <title>Lucky Jet Dynamic Predictor Terminal</title>
     <style>
-        body {
-            font-family: 'Segoe UI', Roboto, sans-serif;
-            background-color: #060512;
-            background-image: radial-gradient(circle at top, #14112e 0%, #060512 80%);
-            color: #ffffff;
-            text-align: center;
-            margin: 0;
-            padding: 10px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 95vh;
-        }
-        .app-wrapper {
-            width: 100%;
-            max-width: 375px;
-            background: #100e24;
-            border-radius: 16px;
-            padding: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-            border: 1px solid #1c1a3a;
-            box-sizing: border-box;
-        }
-        .radar-screen {
-            background: #090818;
-            border: 1px solid #1d1b3c;
-            border-radius: 12px;
-            height: 190px;
-            position: relative;
-            overflow: hidden;
-            margin-bottom: 12px;
-        }
-        #live-multiplier {
-            position: absolute;
-            top: 45%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 38px;
-            font-weight: 900;
-            color: #ffffff;
-            text-shadow: 0 0 20px rgba(166, 94, 255, 0.6);
-            z-index: 10;
-            font-family: 'Impact', sans-serif;
-        }
-        #flew-away-text {
-            position: absolute;
-            top: 68%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 13px;
-            font-weight: 800;
-            color: #ff3b30;
-            letter-spacing: 2px;
-            display: none;
-            z-index: 10;
-        }
-        #graph-canvas {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 2;
-        }
-        .status-badge {
-            background: #0b0a1c;
-            border: 1px solid #2ecc71;
-            border-radius: 8px;
-            padding: 8px;
-            font-size: 11px;
-            color: #2ecc71;
-            margin-bottom: 12px;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-        .card-box {
-            background: #15132d;
-            border: 1px solid #201e43;
-            border-radius: 10px;
-            padding: 8px 10px;
-            text-align: left;
-            margin-bottom: 12px;
-        }
-        .metric-row {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-        .card-title {
-            font-size: 9px;
-            color: #6d7593;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-        .card-value {
-            font-size: 14px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-top: 2px;
-        }
+        body { font-family: 'Segoe UI', sans-serif; background-color: #060512; color: #ffffff; text-align: center; margin: 0; padding: 10px; display: flex; justify-content: center; align-items: center; min-height: 95vh; }
+        .app-wrapper { width: 100%; max-width: 375px; background: #100e24; border-radius: 16px; padding: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); border: 1px solid #1c1a3a; }
+        .radar-screen { background: #090818; border: 1px solid #1d1b3c; border-radius: 12px; height: 190px; position: relative; overflow: hidden; margin-bottom: 12px; }
+        #live-multiplier { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); font-size: 38px; font-weight: 900; font-family: 'Impact', sans-serif; }
+        #flew-away-text { position: absolute; top: 68%; left: 50%; transform: translate(-50%, -50%); font-size: 13px; font-weight: 800; color: #ff3b30; display: none; }
+        .status-badge { background: #0b0a1c; border: 1px solid #00ffcc; border-radius: 8px; padding: 8px; font-size: 11px; color: #00ffcc; margin-bottom: 12px; font-weight: bold; }
+        .card-box { background: #15132d; border: 1px solid #201e43; border-radius: 10px; padding: 8px 10px; text-align: left; margin-bottom: 12px; }
+        .metric-row { display: flex; gap: 10px; margin-bottom: 12px; }
+        .card-title { font-size: 9px; color: #6d7593; font-weight: 700; text-transform: uppercase; }
+        .card-value { font-size: 14px; font-weight: 700; color: #ffffff; margin-top: 2px; }
         .color-blue { color: #2ecc71 !important; }
         .color-purple { color: #a65eff !important; }
         .color-mega { color: #00ffcc !important; text-shadow: 0 0 15px rgba(0, 255, 204, 0.8); }
-        .btn-action {
-            background: linear-gradient(135deg, #7835f7 0%, #a65eff 100%);
-            border: none;
-            color: white;
-            padding: 14px;
-            font-size: 13px;
-            font-weight: bold;
-            border-radius: 10px;
-            cursor: pointer;
-            width: 100%;
-            text-transform: uppercase;
-            box-shadow: 0 4px 15px rgba(118, 53, 247, 0.4);
-        }
-        .btn-action:disabled { background: #252341; color: #535975; box-shadow: none; }
+        .btn-action { background: linear-gradient(135deg, #7835f7 0%, #a65eff 100%); border: none; color: white; padding: 14px; font-size: 13px; font-weight: bold; border-radius: 10px; cursor: pointer; width: 100%; text-transform: uppercase; }
+        .btn-action:disabled { background: #252341; color: #535975; }
     </style>
 </head>
 <body>
@@ -127,13 +28,13 @@
     <div class="radar-screen">
         <div id="live-multiplier">x1.00</div>
         <div id="flew-away-text">FLEW AWAY</div>
-        <canvas id="graph-canvas"></canvas>
+        <canvas id="graph-canvas" style="position:absolute; top:0; left:0; width:100%; height:100%;"></canvas>
     </div>
 
-    <div class="status-badge" id="sync-status">🔄 24/7 AUTO-TRACKING ACTIVE</div>
+    <div class="status-badge" id="sync-status">🔄 AUTO-LEARNING ENGINE ACTIVE</div>
 
     <div class="card-box">
-        <div class="card-title">⏳ TARGET DETECTED TIME</div>
+        <div class="card-title">⏳ TARGET SIGNAL SIGNAL TIME</div>
         <div id="bet-time" class="card-value">—:—</div>
     </div>
 
@@ -152,33 +53,17 @@
 </div>
 
 <script>
-    let LIVE_AUTO_DB = {};
+    let LIVE_HOT_MINUTES = [];
     
-    // 📡 Live Backend data sync automatic node loop
     async function fetchLiveHistory() {
         try {
-            // Render par deploy hone ke baad jo URL milega, use yahan lagana hai
             const response = await fetch('/api/pattern-history');
             if (response.ok) {
-                LIVE_AUTO_DB = await response.json();
-                document.getElementById('sync-status').innerText = "✅ LIVE SYNCED WITH GAME SERVER";
-                document.getElementById('sync-status').style.borderColor = "#2ecc71";
+                LIVE_HOT_MINUTES = await response.json();
+                document.getElementById('sync-status').innerText = "✅ DATA LIVE SYNCED (" + LIVE_HOT_MINUTES.length + " HOT MINS)";
             }
-        } catch (e) {
-            console.log("Database connection syncing...");
-        }
+        } catch (e) {}
     }
-
-    let canvas = document.getElementById('graph-canvas');
-    let ctx = canvas.getContext('2d');
-    let animationFrameId;
-
-    function resizeCanvas() {
-        canvas.width = canvas.parentElement.clientWidth;
-        canvas.height = canvas.parentElement.clientHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
 
     function startHackAnimation() {
         const btn = document.getElementById('action-btn');
@@ -187,42 +72,33 @@
         
         btn.disabled = true;
         flewAwayText.style.display = 'none';
+        multText.style.color = '#ffffff';
         
         let targets = getCalculatedTargets();
         let targetB2 = parseFloat(targets.b2);
-        let finalCrashLimit = targetB2 + 0.2;
+        let finalCrashLimit = targetB2 + 0.15;
 
         let startTime = performance.now();
-        let duration = 3000;
+        let duration = 2500;
 
         function animate(currentTime) {
             let elapsed = currentTime - startTime;
             let progress = Math.min(elapsed / duration, 1);
 
-            let x = progress * canvas.width;
-            let y = canvas.height - (Math.pow(progress, 2) * canvas.height);
-
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.strokeStyle = targets.isMegaWave ? '#00ffcc' : '#a65eff';
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.moveTo(0, canvas.height);
-            ctx.lineTo(x, y);
-            ctx.stroke();
-
             let currentMult = (1.00 + (Math.pow(progress, 2) * (finalCrashLimit - 1.00))).toFixed(2);
             multText.innerText = 'x' + currentMult;
 
             if (progress < 1) {
-                animationFrameId = requestAnimationFrame(animate);
+                requestAnimationFrame(animate);
             } else {
                 multText.innerText = 'x' + finalCrashLimit.toFixed(2);
+                multText.style.color = '#ff3b30';
                 flewAwayText.style.display = 'block';
                 updateInterface();
                 btn.disabled = false;
             }
         }
-        animationFrameId = requestAnimationFrame(animate);
+        requestAnimationFrame(animate);
     }
 
     function getCalculatedTargets() {
@@ -236,27 +112,22 @@
         let bet1, bet2;
         let isMegaWave = false;
 
-        let priorHour = (currentHour - 1 + 24) % 24;
+        // 🧠 Core Logic: Check if next minute matches any logged hot minute or its intervals (+3, +5, +10)
         let intervals = [0, -3, -5, -10];
-
         for (let offset of intervals) {
-            let minuteEval = targetMinute + offset;
-            if (minuteEval >= 0 && minuteEval < 60) {
-                let checkH = priorHour < 10 ? '0' + priorHour : priorHour;
-                let checkM = minuteEval < 10 ? '0' + minuteEval : minuteEval;
-                let key = `${checkH}:${checkM}`;
-                
-                if (LIVE_AUTO_DB[key] && LIVE_AUTO_DB[key] >= 100) {
-                    isMegaWave = true;
-                    break;
-                }
+            let minuteToCheck = (targetMinute + offset + 60) % 60;
+            if (LIVE_HOT_MINUTES.includes(minuteToCheck)) {
+                isMegaWave = true;
+                break;
             }
         }
 
         if (isMegaWave) {
+            // 🔥 Rule 2 Active: High bounce sequence
             bet1 = (Math.random() * (4.50 - 3.00) + 3.00).toFixed(2);
             bet2 = (Math.random() * (30.00 - 15.00) + 15.00).toFixed(2);
         } else {
+            // 🎯 Rule 1 Active: Standard safe limits
             bet1 = (Math.random() * (2.80 - 1.80) + 1.80).toFixed(2);
             bet2 = (Math.random() * (4.50 - 3.00) + 3.00).toFixed(2);
         }
@@ -279,7 +150,8 @@
 
     window.onload = function() {
         updateInterface();
-        setInterval(fetchLiveHistory, 10000); // Har 10 second baad background tracker se data sync karega
+        fetchLiveHistory();
+        setInterval(fetchLiveHistory, 10000); 
     };
 </script>
 </body>
